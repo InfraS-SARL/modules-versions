@@ -43,7 +43,10 @@
 	<Version Number="18.4.2" MonthVersion="2026-10">
 		<change type='add'>Logo du module : une image dédiée (img/object_infrasagenda.png) remplace l'icône Font Awesome « calendar-alt » dans la liste des modules, les onglets d'administration et le lien de bascule vers l'agenda interactif.</change>
 	</Version>
-	<InfraS Downloaded="20261006"/>
+	<Version Number="18.5.0" MonthVersion="2026-12">
+		<change type='add'>Paramètres : copie des paramètres du module depuis une autre entité vers l'entité courante (module Multi-Société), dans la section sauvegarde / restauration. Sont copiées toutes les constantes du module (réglages de la grille et couleurs par type d'événement), hors constantes de version et marqueurs de première activation (INFRASAGENDA_ATM_IMPORTED, INFRASAGENDA_TYPECOLOR_IMPORTED : la reprise du module Full Calendar d'ATM, droits compris, reste propre à chaque entité) ; un paramètre déjà présent dans l'entité courante est remplacé, les autres sont conservés. Réservé aux administrateurs et au droit de sauvegarde / restauration, liste limitée aux entités accessibles à l'utilisateur (mêmes règles que le sélecteur d'entités de Multi-Société).</change>
+	</Version>
+	<InfraS Downloaded="20261208"/>
 	<Dolibarr minVersion="18.0.0" maxVersion="24.x.x"/>
 	<PHP minVersion="7.1" maxVersion="8.4"/>
 </changelog>
