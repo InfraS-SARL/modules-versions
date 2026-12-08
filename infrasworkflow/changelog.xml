@@ -296,7 +296,10 @@
 	<Version Number="21.14.2" MonthVersion="2026-11">
 		<change type='fix'>Option « Activer automatiquement les services à la validation du contrat » (INFRASWORKFLOW_CONTRACT_SERVICE_AUTO) : la validation d'un contrat tournait sans fin puis échouait (page bloquée une dizaine de minutes, erreur « Lock wait timeout exceeded » sur les tentatives suivantes, tiers et contrat verrouillés pendant ce temps). Le module passait par la méthode d'activation globale du cœur, qui revalide le contrat tant que la validation en cours n'est pas terminée. Les services sont désormais mis en service ligne par ligne, sans revalidation. Seules les lignes jamais mises en service sont activées : un service clôturé n'est plus rouvert lors de la revalidation d'un contrat modifié. Si la mise en service d'une ligne échoue, la validation du contrat est annulée et l'erreur est affichée.</change>
 	</Version>
-	<InfraS Downloaded="20261127"/>
+	<Version Number="21.15.0" MonthVersion="2026-12">
+		<change type='add'>Paramètres : copie des paramètres du module depuis une autre entité vers l'entité courante (module Multi-Société), dans la section sauvegarde / restauration. Sont copiées les constantes du module, hors identifiants de connexion aux services externes (clés, secrets, jetons, comptes) et constantes de version ; un paramètre déjà présent dans l'entité courante est remplacé, les autres sont conservés. Réservé aux administrateurs et au droit de sauvegarde / restauration, liste limitée aux entités accessibles à l'utilisateur (mêmes règles que le sélecteur d'entités de Multi-Société).</change>
+	</Version>
+	<InfraS Downloaded="20261208"/>
 	<Dolibarr minVersion="21.0.0" maxVersion="24.x.x"/>
 	<PHP minVersion="7.4" maxVersion="8.4"/>
 </changelog>
