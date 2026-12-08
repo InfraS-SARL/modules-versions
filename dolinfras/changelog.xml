@@ -95,7 +95,15 @@
 	<Version Number="18.12.1" MonthVersion="2026-12">
 		<change type='fix'>Mise à jour sans réactivation : la version du dernier postUpdate() joué pour un module (DOLINFRAS_MODULES_POSTUPDATED) n'est plus mémorisée tant qu'une vraie réactivation est demandée pour lui ; postUpdate(), idempotent, reste joué à chaque résorption. Cette version atteste ainsi une mise à jour terminée sans réactivation : einvoicing 1.5.0.14 s'y fie pour ne plus réclamer de désactivation / réactivation après une mise à jour déjà terminée par la LTS (dolinfras conserve lastactivationversion comme trace de la dernière vraie activation).</change>
 	</Version>
-	<InfraS Downloaded="20261112"/>
+	<Version Number="18.13.0" MonthVersion="2026-12">
+		<change type='add'>Marque de l'instance : le nom de la marque correspondant au jeton de htdocs/BRAND est récupéré sur le wiki InfraS par son API sécurisée, puis enregistré dans MAIN_BRAND_NAME. Il remplace « Dolibarr » dans les textes, sans aucun appel réseau à l'affichage. La synchronisation se fait à la connexion d'un administrateur (au plus une fois par 24 h), par le script scripts/dolinfras_migrate.php ou par le bouton « Resynchroniser la marque ». Si le jeton est absent ou inconnu du wiki, le nom est effacé ; en cas d'erreur (wiki injoignable, accès refusé), l'ancien nom est conservé et un avertissement est écrit dans le journal.</change>
+		<change type='add'>Page de paramètres, section « Marque de l'instance » : affichage du jeton, du nom enregistré et de la dernière synchronisation, gestion du jeton API et bouton de resynchronisation. Nouveau contrôle « Marque non synchronisée », également signalé par le script CLI.</change>
+		<change type='add'>Cœur LTS : deux hooks de traduction génériques dans la classe Translate, actifs seulement si htdocs/BRAND existe. afterLoadTranslations permet de modifier les textes au chargement d'un fichier de langue, translateString permet de modifier un texte juste avant son affichage. Sans module branché, rien ne change. Documentation dans README.md, section « Hooks de traduction ».</change>
+		<change type='add'>Un changement de marque met aussi à jour les liens wiki du module infrashelpdesk, s'il est activé, sans jamais le désactiver (ce qui supprimerait ses données). Si le jeton est inconnu du wiki, les liens ne changent pas.</change>
+		<change type='add'><![CDATA[Logos de la marque : les images de la marque sont récupérées sur le wiki InfraS en même temps que son nom, puis affichées à la place des logos de l'application (menu, onglet, connexion, pages publiques…) sans modifier les fichiers d'origine, avec un réglage logo par logo dans la page de paramètres (nécessite infras-brand-logos.conf dans le vhost Apache).]]></change>
+		<change type='chg'>Le remplacement de « Dolibarr » par la marque est maintenant fait par le module, et non plus directement dans la classe Translate du cœur. Les règles restent les mêmes : adresses, chemins et identifiants (dolibarr.org, dolibarr.log) conservés, « DOLIBARR » remplacé par la marque en majuscules.</change>
+	</Version>
+	<InfraS Downloaded="20261204"/>
 	<Dolibarr minVersion="18.0.0" maxVersion="24.x.x"/>
 	<PHP minVersion="7.4" maxVersion="8.4"/>
 </changelog>
