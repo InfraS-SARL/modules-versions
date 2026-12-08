@@ -109,7 +109,10 @@
 	<Version Number="18.4.9" MonthVersion="2026-10">
 		<change type='fix'>Lien de paiement Bridge : la référence du document n'apparaissait pas dans le libellé bancaire des virements instantanés (VIR INST), devenus majoritaires depuis l'été 2026. Le module n'envoyait la référence que dans l'identifiant de bout en bout (end_to_end_id), que la banque n'affiche pas pour un virement instantané, ni quand la banque du payeur ne le transmet pas (« REFERENCE NON TRANSMISE »). Bridge plaçait alors son libellé par défaut « Bridge Payment jj-mm » et l'écriture bancaire ne permettait plus de retrouver la facture ou le devis. Le libellé du virement (label de la transaction) contient désormais la référence du lien et celle du document (ex. « PL2610-0379 FA26-10 2115 »), assainie au jeu de caractères SEPA par infras2bridgeSanitizeUserField(). L'identifiant de bout en bout est inchangé. Les liens déjà créés gardent l'ancien libellé tant qu'ils ne sont pas recréés.</change>
 	</Version>
-	<InfraS Downloaded="20261020"/>
+	<Version Number="18.5.0" MonthVersion="2026-12">
+		<change type='add'>Paramètres : copie des paramètres du module depuis une autre entité vers l'entité courante (module Multi-Société), dans la section sauvegarde / restauration. Sont copiées toutes les constantes du module, identifiants de connexion à Bridge compris (Client ID, Client Secret, secret du webhook), hors constantes de version et adresse du webhook (calculée par le module pour chaque entité) ; les liens de paiement et leurs transactions, données métier, ne sont pas copiés ; un paramètre déjà présent dans l'entité courante est remplacé, les autres sont conservés. Réservé aux administrateurs et au droit de sauvegarde / restauration, liste limitée aux entités accessibles à l'utilisateur (mêmes règles que le sélecteur d'entités de Multi-Société).</change>
+	</Version>
+	<InfraS Downloaded="20261208"/>
 	<Dolibarr minVersion="18.0.0" maxVersion="24.x.x"/>
 	<PHP minVersion="7.4" maxVersion="8.4"/>
 </changelog>
