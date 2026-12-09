@@ -2149,6 +2149,9 @@
 	<Version Number="21.14.14" MonthVersion="2026-12">
 		<change type='fix'>Copie des paramètres depuis une autre entité (module Multi-Société) : l'action n'exigeait pas le droit de sauvegarde / restauration (le droit de la page suffisait) et acceptait n'importe quelle entité source transmise dans la requête. Elle est désormais réservée aux administrateurs et au droit de sauvegarde / restauration, et la liste comme l'action sont limitées aux entités accessibles à l'utilisateur (mêmes règles que le sélecteur d'entités de Multi-Société). Le message d'erreur cite les libellés des entités au lieu de leurs identifiants.</change>
 	</Version>
+	<Version Number="21.14.15" MonthVersion="2026-12">
+		<change type='fix'>Paramètres InfraS, champs numériques à décimales (position en X et en Y de la pagination sur les documents concaténés, et aussi coefficient de taille du titre, épaisseur des bordures des cadres d'adresse émetteur et destinataire, des lignes du tableau et des zones de signature, hauteur de l'en-tête du tableau) : une valeur décimale (ex. 25,5 mm) était bien enregistrée, mais la page la réaffichait tronquée à l'entier (25), ou au minimum du champ pour les valeurs inférieures à 1 (0,3 affiché 0,1). L'enregistrement suivant de la section écrivait alors cette valeur tronquée en base. infraspackplus_print_input() relisait la constante par getDolGlobalInt() pour appliquer le minimum du champ ; quand le pas ou le minimum du champ est décimal, elle est désormais relue par getDolGlobalFloat(). Les champs entiers ne changent pas.</change>
+	</Version>
 	<InfraS Downloaded="20261208"/>
 	<Dolibarr minVersion="21.0.0" maxVersion="24.x.x"/>
 	<PHP minVersion="7.4" maxVersion="8.4"/>
