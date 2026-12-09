@@ -70,7 +70,11 @@
 	<Version Number="18.4.0" MonthVersion="2026-12">
 		<change type='add'>Paramètres : copie des paramètres du module depuis une autre entité vers l'entité courante (module Multi-Société), dans la section sauvegarde / restauration. Sont copiées les constantes du module et le dictionnaire des liens d'aide par contexte, hors identifiants de connexion aux services externes (clés, secrets, jetons, comptes) et constantes de version ; un paramètre déjà présent dans l'entité courante est remplacé, les autres sont conservés. Réservé aux administrateurs et au droit de sauvegarde / restauration, liste limitée aux entités accessibles à l'utilisateur (mêmes règles que le sélecteur d'entités de Multi-Société).</change>
 	</Version>
-	<InfraS Downloaded="20261208"/>
+	<Version Number="18.5.0" MonthVersion="2026-12">
+		<change type='chg'>Bouton flottant de contexte : quand un jeton API du wiki est disponible, les liens du guide de la marque de l'instance passent par une page du module (wiki.php), réservée aux utilisateurs qui voient le bouton, qui demande au wiki une adresse d'ouverture : ticket à usage unique pour une page réservée (marque non publique), adresse de la page sinon. L'ERP ne contient plus aucun lien public vers une page réservée. Sans jeton, ou si le wiki ne répond pas, le lien ouvre directement le wiki, comme auparavant.</change>
+		<change type='add'>Paramètres : jeton API du wiki pour les pages réservées (INFRASHELPDESK_WIKI_API_TOKEN), jamais affiché, exclu de la sauvegarde des paramètres et de la copie entre entités. Sans jeton propre au module, le jeton de la distribution (MAIN_BRANDS_API_TOKEN) est utilisé s'il existe.</change>
+	</Version>
+	<InfraS Downloaded="20261209"/>
 	<Dolibarr minVersion="18.0.0" maxVersion="24.x.x"/>
 	<PHP minVersion="7.4" maxVersion="8.4"/>
 </changelog>
