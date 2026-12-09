@@ -299,6 +299,9 @@
 	<Version Number="21.15.0" MonthVersion="2026-12">
 		<change type='add'>Paramètres : copie des paramètres du module depuis une autre entité vers l'entité courante (module Multi-Société), dans la section sauvegarde / restauration. Sont copiées les constantes du module, hors identifiants de connexion aux services externes (clés, secrets, jetons, comptes) et constantes de version ; un paramètre déjà présent dans l'entité courante est remplacé, les autres sont conservés. Réservé aux administrateurs et au droit de sauvegarde / restauration, liste limitée aux entités accessibles à l'utilisateur (mêmes règles que le sélecteur d'entités de Multi-Société).</change>
 	</Version>
+	<Version Number="21.15.1" MonthVersion="2026-12">
+		<change type='fix'>Facturation en masse des commandes (section « Facturation en masse » des paramètres du module) : les lignes dont le prix a été saisi TTC étaient recopiées dans la facture comme saisies HT. La facture recalculait le TTC depuis le HT et un centime d'écart pouvait apparaître sur une ligne (34,00 € devenait 33,99 €, facture à 360,98 € pour une commande à 361,00 €). Le mode de saisie de chaque ligne est désormais conservé, comme lors de la création d'une facture depuis la fiche de la commande. Même correction pour la création d'un contrat depuis un devis, une commande ou une facture (option « Afficher les lignes produits de la source (devis, commande, facture) vers le contrat lors de la création du contrat depuis cette source ») : le prix TTC saisi est conservé sur les lignes du contrat, puis sur les factures tirées du contrat. Sans effet sur un cœur Dolibarr qui ne mémorise pas le prix saisi TTC (comportement inchangé).</change>
+	</Version>
 	<InfraS Downloaded="20261208"/>
 	<Dolibarr minVersion="21.0.0" maxVersion="24.x.x"/>
 	<PHP minVersion="7.4" maxVersion="8.4"/>
