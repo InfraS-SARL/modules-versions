@@ -2152,7 +2152,10 @@
 	<Version Number="21.14.15" MonthVersion="2026-12">
 		<change type='fix'>Paramètres InfraS, champs numériques à décimales (position en X et en Y de la pagination sur les documents concaténés, et aussi coefficient de taille du titre, épaisseur des bordures des cadres d'adresse émetteur et destinataire, des lignes du tableau et des zones de signature, hauteur de l'en-tête du tableau) : une valeur décimale (ex. 25,5 mm) était bien enregistrée, mais la page la réaffichait tronquée à l'entier (25), ou au minimum du champ pour les valeurs inférieures à 1 (0,3 affiché 0,1). L'enregistrement suivant de la section écrivait alors cette valeur tronquée en base. infraspackplus_print_input() relisait la constante par getDolGlobalInt() pour appliquer le minimum du champ ; quand le pas ou le minimum du champ est décimal, elle est désormais relue par getDolGlobalFloat(). Les champs entiers ne changent pas.</change>
 	</Version>
-	<InfraS Downloaded="20261208"/>
+	<Version Number="21.15.0" MonthVersion="2026-12">
+		<change type='add'>Modèle de contrat InfraSPlus_CT : fusion automatique des fichiers spéciaux selon une condition. Un fichier spécial dont la case « Contrats Auto » est cochée est ajouté à la fin du contrat, sans sélection dans le formulaire de génération, lorsque son fichier PHP définit la fonction pdf_InfraSPlus_AutoMerge_<NOM>($object) et que celle-ci renvoie vrai pour le contrat. Sans cette fonction, InfraSPlus_CT ne fusionne pas le fichier, qui reste réservé au modèle InfraSPlus_CTS comme auparavant. Un fichier déjà sélectionné dans le formulaire n'est fusionné qu'une seule fois. Le modèle InfraSPlus_CTS ne fusionne plus un fichier spécial dont la condition n'est pas remplie. Nouvelles fonctions de la bibliothèque PDF : pdf_InfraSPlus_specialFileAutoCondition() et pdf_InfraSPlus_getAutoSpecialFiles(). Première utilisation : le formulaire de reconnaissance des risques (InfraS_Reconnaissance_risques_FR) est ajouté aux contrats qui contiennent le service DOLI-SAAS-MODULES-EXTERNES.</change>
+	</Version>
+	<InfraS Downloaded="20261210"/>
 	<Dolibarr minVersion="21.0.0" maxVersion="24.x.x"/>
 	<PHP minVersion="7.4" maxVersion="8.4"/>
 </changelog>
