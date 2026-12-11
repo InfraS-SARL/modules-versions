@@ -126,7 +126,13 @@
 	<Version Number="18.7.0" MonthVersion="2026-12">
 		<change type='add'>Paramètres : copie des paramètres du module depuis une autre entité vers l'entité courante (module Multi-Société), dans la section sauvegarde / restauration. Sont copiées les constantes du module, hors identifiants de connexion aux services externes (clés, secrets, jetons, comptes) et constantes de version ; un paramètre déjà présent dans l'entité courante est remplacé, les autres sont conservés. Réservé aux administrateurs et au droit de sauvegarde / restauration, liste limitée aux entités accessibles à l'utilisateur (mêmes règles que le sélecteur d'entités de Multi-Société).</change>
 	</Version>
-	<InfraS Downloaded="20261208"/>
+	<Version Number="18.7.1" MonthVersion="2026-12">
+		<change type='fix'>Audit du 2026-12-11 : appels au relais InfraS et à Ibantrack faits par un appel HTTPS du module (InfrasSecureIbanIbantrackClient::httpCall) au lieu de getURLContent() du cœur. Celui-ci écrivait dans dolibarr.log, au niveau INFO, le corps et les en-têtes envoyés (clé du relais, jeton, Client Secret, IBAN complet et nom du titulaire), et ne vérifiait le certificat du serveur que si $dolibarr_main_prod valait 1 (un intermédiaire pouvait lire la clé et l'IBAN, ou renvoyer un faux résultat). Certificat et nom d'hôte désormais toujours vérifiés (MAIN_CURL_DISABLE_VERIFYPEER sans effet), https seul, aucune redirection suivie, contrôle anti-SSRF (isIPAllowed) et proxy du cœur conservés</change>
+		<change type='fix'>Messages d'erreur du relais et d'Ibantrack nettoyés à la réception : entités HTML décodées jusqu'à stabilité (dol_string_nohtmltag ne décodait que deux fois), balises et chevrons retirés, suites de soulignés réduites (la fonction de traduction du cœur retransformait les marqueurs __tagspan__, __quot__ d'un paramètre en balise ou en guillemet) : un message piégé ne peut plus injecter de HTML ni de JavaScript dans les messages d'écran</change>
+		<change type='fix'>Code d'erreur distant limité à 64 caractères (taille de la colonne error_code) : en mode SQL strict, un code plus long faisait échouer l'enregistrement de la vérification</change>
+		<change type='fix'>Notifications par e-mail : envoi sauté et journalisé quand mail() est désactivée avec le mode d'envoi « mail », toute erreur d'envoi rattrapée (Throwable) : une notification ne peut plus faire échouer l'action en cours (trigger du cœur, appel par l'API)</change>
+	</Version>
+	<InfraS Downloaded="20261211"/>
 	<Dolibarr minVersion="18.0.0" maxVersion="24.x.x"/>
 	<PHP minVersion="7.4" maxVersion="8.4"/>
 </changelog>
