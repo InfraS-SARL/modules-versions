@@ -2212,7 +2212,14 @@
 		<change type='chg'>Conditions générales : l'option particuliers / professionnels ne s'applique plus qu'aux CGV ; les CGI et CGA proposent tous leurs fichiers quel que soit le type du tiers.</change>
 		<change type='chg'><![CDATA[Conditions générales : choix du fichier regroupé dans infraspackplus_get_CGfile_for_object() (core/lib/infraspackplus.lib.php), appelée par le formulaire « Générer » et par beforePDFCreation ; dossier commun infraspackplus_get_CGdir().]]></change>
 	</Version>
-	<InfraS Downloaded="20261211"/>
+	<Version Number="21.16.0" MonthVersion="2026-12">
+		<change type='fix'>Page de paramètres : le libellé de l'option de zone de signature des contrats indique qu'elle affiche les deux cadres, client et commercial interne (il ne parlait que du client).</change>
+		<change type='fix'>Pages de paramètres (générales, PDF, images) : les champs numériques ne sont plus saisis de droite à gauche (attribut dir="rtl" retiré de 53 champs) ; une valeur négative s'affichait « 3- » au lieu de « -3 ». L'alignement à droite est conservé par la classe right.</change>
+		<change type='fix'>Page de paramètres : le libellé de l'option du cachet UpToSign sur les factures cite le mot magique réellement écrit dans le PDF, UPTOSIGN_STAMP_SEAL_HERE (il citait UPTOSIGN_STAMP_HERE) ; traductions anglaise, espagnole et italienne corrigées (« cachet », « caché », « cache » remplacés par stamp, sello, timbro).</change>
+		<change type='add'><![CDATA[Modèle InfraSPlus_CT : nouvelle option INFRASPLUS_PDF_CONTRACT_SIGNATURE_INTERNAL_IMG (sous la zone de signature des contrats, si elle est active) : nom du fichier image de la signature du commercial interne. Le fichier <id de l'utilisateur>-<valeur> est cherché dans les fichiers joints de la fiche de l'utilisateur choisi comme commercial interne du contrat (contact « Commercial suivi ») ; sans extension, .png, .jpg, .jpeg puis .gif sont essayées. S'il existe, l'image est posée dans le cadre de signature du commercial interne, centrée en largeur et jamais plus large que le cadre, et prime sur le champ de signature électronique de ce cadre (mot magique UpToSign ou champ vide TCPDF), le cadre client restant inchangé. Option vide, pas de commercial interne ou image absente : comportement précédent.]]></change>
+		<change type='add'><![CDATA[Modèle InfraSPlus_CT : deux options règlent cette image (affichées quand le nom du fichier est renseigné). INFRASPLUS_PDF_CONTRACT_SIGNATURE_INTERNAL_IMG_SCALE : hauteur maximale en multiple de la hauteur du cadre, de 0,5 à 3 (vide = 1,25 ; au-delà de 1, l'image dépasse vers le haut). INFRASPLUS_PDF_CONTRACT_SIGNATURE_INTERNAL_IMG_POSY : décalage vertical en mm du bas de l'image, calé par défaut à 1 mm du bas du cadre, de -10 à 30 (positif vers le haut, vide = 0).]]></change>
+	</Version>
+	<InfraS Downloaded="20261217"/>
 	<Dolibarr minVersion="21.0.0" maxVersion="24.x.x"/>
 	<PHP minVersion="7.4" maxVersion="8.4"/>
 </changelog>
