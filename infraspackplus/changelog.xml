@@ -2226,6 +2226,14 @@
 		<change type='add'>Nouveaux modèles funéraires InfraSPlus_D3C (devis) et InfraSPlus_F3C (facture) : colonnes Prestations ou fournitures | TVA | Qté | Courantes TTC | En option TTC | Remise (si au moins une ligne remisée) | Frais tiers TTC, le montant de chaque ligne dans la colonne de sa catégorie.</change>
 		<change type='add'>Modèles funéraires (D2C, F2C, D3C, F3C) : bloc du défunt après la note publique (nom, naissance, décès, mise en bière, cérémonie, inhumation ou crémation), lu sur le contact lié au document avec le rôle DEFUNT, sinon sur les attributs supplémentaires du tiers ; une étape n'apparaît que si son lieu est renseigné. « Date de cérémonie » à la place de la date de livraison sur les devis, référence produit masquée dans la description ; le texte réglementaire se règle comme note publique standard. Fonctions communes pdf_InfraSPlus_funeral*() dans core/lib/infraspackplus.pdf.lib.php.</change>
 	</Version>
+	<Version Number="21.18.0" MonthVersion="2026-12">
+		<change type='add'>Nouveaux modèles funéraires de commande InfraSPlus_C2C (prestations obligatoires à gauche et optionnelles à droite, bandeau des totaux TTC par colonne) et InfraSPlus_C3C (Prestations ou fournitures | TVA | Qté | Courantes TTC | En option TTC | Remise | Frais tiers TTC), mêmes règles que les modèles de devis et de facture D2C, D3C, F2C, F3C (catégorie lue dans l'attribut produit « type », bloc du défunt après la note publique, référence produit masquée). Ils héritent de InfraSPlus_C ; la date de livraison garde son libellé standard.</change>
+	</Version>
+	<Version Number="21.18.1" MonthVersion="2026-12">
+		<change type='fix'>Modèles de devis, commande et facture (D, DP, DST, C, CP, CBC, F, FT et leurs dérivés) : quand le libellé « Règlement par chèque à l'ordre de … envoyé à » tient sur deux lignes (nom de société long), l'adresse d'envoi n'est plus remontée d'un millimètre et ne chevauche plus la seconde ligne du libellé. Libellé sur une ligne : aucun changement.</change>
+		<change type='fix'>Pied de page en texte libre (INFRASPLUS_PDF_FOOTER_FREETEXT) : la hauteur du logo de pied de page est initialisée dans tous les cas (avertissement PHP « Undefined variable $line5 » à chaque page, sans effet sur le PDF).</change>
+		<change type='add'>Modèles funéraires D2C, C2C et F2C : nouvelle option INFRASPLUS_PDF_FUNERAL_BAND_BG_COLOR (couleur « R, V, B », à créer dans Configuration - Divers) : couleur de fond propre au bandeau des totaux TTC par colonne, texte dans la couleur du corps du document. Option vide : comportement précédent (fond et texte de l'en-tête de tableau si son fond est activé, sinon sans fond).</change>
+	</Version>
 	<InfraS Downloaded="20261218"/>
 	<Dolibarr minVersion="21.0.0" maxVersion="24.x.x"/>
 	<PHP minVersion="7.4" maxVersion="8.4"/>
