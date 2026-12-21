@@ -2234,7 +2234,10 @@
 		<change type='fix'>Pied de page en texte libre (INFRASPLUS_PDF_FOOTER_FREETEXT) : la hauteur du logo de pied de page est initialisée dans tous les cas (avertissement PHP « Undefined variable $line5 » à chaque page, sans effet sur le PDF).</change>
 		<change type='add'>Modèles funéraires D2C, C2C et F2C : nouvelle option INFRASPLUS_PDF_FUNERAL_BAND_BG_COLOR (couleur « R, V, B », à créer dans Configuration - Divers) : couleur de fond propre au bandeau des totaux TTC par colonne, texte dans la couleur du corps du document. Option vide : comportement précédent (fond et texte de l'en-tête de tableau si son fond est activé, sinon sans fond).</change>
 	</Version>
-	<InfraS Downloaded="20261218"/>
+	<Version Number="21.18.2" MonthVersion="2026-12">
+		<change type='fix'>Modèles de projet PJ et PJ_Dossier, Dolibarr 24 (module Déplacements retiré du cœur) : le fichier compta/deplacement/class/deplacement.class.php n'est plus chargé quand il n'existe plus (avertissement PHP), et le modèle PJ ne génère plus la liste des déplacements si la classe Deplacement est absente : la génération du PDF s'arrêtait en erreur fatale (classe introuvable) quand le module Déplacements était resté actif en base après la mise à jour.</change>
+	</Version>
+	<InfraS Downloaded="20261221"/>
 	<Dolibarr minVersion="21.0.0" maxVersion="24.x.x"/>
 	<PHP minVersion="7.4" maxVersion="8.4"/>
 </changelog>
