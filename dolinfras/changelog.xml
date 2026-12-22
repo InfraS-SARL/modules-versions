@@ -106,7 +106,13 @@
 	<Version Number="18.13.1" MonthVersion="2026-12">
 		<change type='chg'>Modules activés par défaut : AdresseFrance est retiré de la liste, ce module ne faisant plus partie de la base LTS. Marques Keatic ERP BTP et Keatic ERP Artisans : Tiers 360 remplace Sirene, lui aussi retiré de la base LTS (l'activation de Tiers 360 désactive Sirene et AdresseFrance). Comme avant, seuls les modules installés sont activés.</change>
 	</Version>
-	<InfraS Downloaded="20261204"/>
+	<Version Number="18.14.0" MonthVersion="2026-12">
+		<change type='chg'>Les fichiers JavaScript du module sont déclarés avec l'empreinte de leur contenu dans leur adresse : après toute modification, les navigateurs chargent la nouvelle version au lieu de garder l'ancienne en cache jusqu'à un an. La nouvelle adresse est enregistrée sans réactivation, par la résorption de la dérive (InfraSTools ou bouton de la page de paramètres).</change>
+		<change type='chg'>Le module ScrollTo est retiré des modules activés par défaut à l'installation d'une instance.</change>
+		<change type='add'>Repositionnement après une action : quand une action renvoie sur la même fiche ou la même page (suppression d'une ligne, validation après confirmation, modification rapide d'un champ, enregistrement d'un réglage), la page se rouvre à la position où se trouvait l'utilisateur, dans le même onglet. Le repositionnement natif de Dolibarr reste prioritaire ; une autre fiche, un clic de menu ou d'onglet, un filtre de liste, un rechargement ou un retour arrière ne sont pas concernés.</change>
+		<change type='add'>Le module ScrollTo, remplacé par ce repositionnement, est désactivé automatiquement s'il est actif, à l'activation de dolinfras et à sa mise à jour (ses fichiers sont conservés).</change>
+	</Version>
+	<InfraS Downloaded="20261222"/>
 	<Dolibarr minVersion="18.0.0" maxVersion="24.x.x"/>
 	<PHP minVersion="7.4" maxVersion="8.4"/>
 </changelog>
