@@ -2240,6 +2240,12 @@
 	<Version Number="21.18.3" MonthVersion="2026-12">
 		<change type='fix'>Factures de situation avec INVOICE_USE_SITUATION = 2 (modèle InfraSPlus_F) : en affichage cumulé, le pied de facture ajoute la TVA, les bases et les taxes locales des situations précédentes, taux par taux, pour que HT + TVA = TTC ; en affichage de la situation courante (INFRASPLUS_PDF_USE_SITU_TOTAL_2), le coefficient d'avancement n'est plus appliqué et les bases de TVA sont celles de la situation (PR #422, Open-DSI).</change>
 	</Version>
+	<Version Number="21.18.4" MonthVersion="2026-12">
+		<change type='chg'>Page Paramètres Dictionnaires (admin/dictionaries.php) : le module advancedictionaries n'est plus chargé (include inutile, les dictionnaires d'InfraSPackPlus sont des dictionnaires natifs Dolibarr) ; le module n'a plus aucun lien avec advancedictionaries, la page ne produit plus d'avertissement PHP quand il est absent.</change>
+	</Version>
+	<Version Number="21.18.5" MonthVersion="2026-12">
+		<change type='chg'>Page Paramètres Mentions (admin/mentions.php) : retrait du gestionnaire de clic des blocs repliables, copié de la page Génération : la page n'a aucun bloc repliable, ce code ne s'exécutait jamais et appelait $.cookie sans charger le plugin jQuery correspondant.</change>
+	</Version>
 	<InfraS Downloaded="20261222"/>
 	<Dolibarr minVersion="21.0.0" maxVersion="24.x.x"/>
 	<PHP minVersion="7.4" maxVersion="8.4"/>
