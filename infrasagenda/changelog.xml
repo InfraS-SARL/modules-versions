@@ -46,7 +46,42 @@
 	<Version Number="18.5.0" MonthVersion="2026-12">
 		<change type='add'>Paramètres : copie des paramètres du module depuis une autre entité vers l'entité courante (module Multi-Société), dans la section sauvegarde / restauration. Sont copiées toutes les constantes du module (réglages de la grille et couleurs par type d'événement), hors constantes de version et marqueurs de première activation (INFRASAGENDA_ATM_IMPORTED, INFRASAGENDA_TYPECOLOR_IMPORTED : la reprise du module Full Calendar d'ATM, droits compris, reste propre à chaque entité) ; un paramètre déjà présent dans l'entité courante est remplacé, les autres sont conservés. Réservé aux administrateurs et au droit de sauvegarde / restauration, liste limitée aux entités accessibles à l'utilisateur (mêmes règles que le sélecteur d'entités de Multi-Société).</change>
 	</Version>
-	<InfraS Downloaded="20261208"/>
+	<Version Number="18.6.0" MonthVersion="2026-12">
+		<change type='fix'>Fenêtre d'un événement : enregistrer sans rien changer abîmait la description (retours à la ligne remplacés par les deux caractères « \n », guillemets supprimés). La description garde ses retours à la ligne et ses guillemets, et une description qui n'a pas été modifiée n'est plus réécrite.</change>
+		<change type='fix'>Fenêtre d'un événement : enregistrer effaçait sans prévenir le contact ou le projet d'un autre tiers, et retirait les personnes assignées dont le compte est désactivé. Ce qui est déjà lié à l'événement reste maintenant affiché dans les listes et conservé.</change>
+		<change type='fix'>Fenêtre d'un événement : quand le compte du propriétaire était désactivé et masqué dans les listes, enregistrer donnait l'événement au premier utilisateur de la liste. Le propriétaire est maintenant conservé.</change>
+		<change type='fix'>Sécurité : la fenêtre, la modification, le déplacement, la duplication et la suppression vérifient l'accès à l'événement avec le même contrôle que la fiche native (un commercial limité à ses clients pouvait ouvrir et modifier l'événement d'un autre client en appelant directement son numéro).</change>
+		<change type='fix'>Sécurité : dans la fenêtre d'un événement, une description mise en forme contenant du code encodé deux fois pouvait faire exécuter ce code par le navigateur. Elle est maintenant toujours affichée comme du texte.</change>
+		<change type='fix'>Sécurité : un tiers, un contact, un projet ou un utilisateur ajouté à un événement doit être accessible à l'utilisateur qui enregistre ; les comptes désactivés ne sont plus proposés et sont refusés. Un message indique le champ concerné.</change>
+		<change type='fix'>Événement sur la journée : il pouvait s'afficher un jour trop tôt ou trop tard, dans la grille et dans la fenêtre, pour un utilisateur dont le fuseau horaire n'est pas celui du serveur. Une journée entière reste maintenant sur le même jour pour tout le monde.</change>
+		<change type='fix'>Avec le filtre par groupe ou plusieurs utilisateurs choisis, un événement assigné à plusieurs personnes apparaissait une fois par personne. Il n'apparaît plus qu'une fois.</change>
+		<change type='fix'>Actualiser la page (F5) faisait perdre les filtres « tous les utilisateurs » et « À faire », et les liens vers les autres vues de Dolibarr revenaient à la date de départ. La date, la vue et les filtres sont maintenant gardés.</change>
+		<change type='fix'>Un événement sur la journée glissé sur une heure affichait 30 minutes et en enregistrait 60. La durée par défaut est maintenant la même partout : celle du réglage de l'agenda.</change>
+		<change type='fix'>Ouvrir deux événements coup sur coup pouvait afficher le premier à la place du second. La première demande est maintenant abandonnée.</change>
+		<change type='fix'>Limite de lecture : les événements automatiques masqués par le réglage de l'agenda étaient comptés dans la limite, et la grille pouvait s'arrêter avant la fin du mois. Ils ne sont plus lus du tout.</change>
+		<change type='fix'>Le nom d'un type ajouté par un autre module (Signature électronique par exemple) s'affichait sous forme de code. Il est maintenant traduit.</change>
+		<change type='fix'>Sécurité : les pages de paramètres refusent toute action sans le jeton de la session, même quand Dolibarr ne le demande pas sur un lien ; la restauration des paramètres contrôle chaque ligne du fichier de sauvegarde avant de l'exécuter.</change>
+		<change type='fix'>Sécurité : en cas d'échec, le détail technique de l'erreur (requête, nom de table) reste dans le journal de Dolibarr et n'est plus envoyé au navigateur.</change>
+		<change type='chg'>Nouvelle présentation de l'agenda : une seule barre d'outils (vues, dates, recherche, bouton Nouveau), un panneau de filtres repliable avec un petit calendrier, et la grille sur toute la largeur. Les couleurs sont lues sur le thème actif, clair ou sombre, avec un contrôle de lisibilité. Les filtres de Dolibarr sont conservés et rangés dans le panneau.</change>
+		<change type='chg'>La fenêtre d'un événement est réorganisée sur deux colonnes : quoi, quand et où à gauche, les personnes, le tiers et le projet à droite. Tous les champs sont visibles d'un coup. Une saisie commencée n'est jamais fermée sans demander, et le choix d'un tiers met à jour ses contacts et ses projets.</change>
+		<change type='chg'>Les événements automatiques d'une journée (créés par Dolibarr tout seul : facture validée, e-mail envoyé…) sont regroupés en un compteur écrit en clair, « 3 auto » : ils ne cachent plus les rendez-vous. Un clic sur le compteur les affiche, rangés par nature.</change>
+		<change type='chg'>Huit événements identiques ou plus au même moment, par exemple une série d'e-mails, tiennent sur une seule ligne « Envoi email × 66 » dans toutes les vues, y compris la vue Équipe. Un clic sur la ligne ouvre le jour avec la série dépliée.</change>
+		<change type='chg'>Une description mise en forme se modifie dans la fenêtre (gras, italique, liste). Elle n'est enregistrée que si elle a été changée.</change>
+		<change type='chg'>Couleur du texte d'un événement : noir ou blanc, selon le contraste le plus fort avec sa couleur de fond. L'onglet Couleurs signale les couleurs presque blanches.</change>
+		<change type='chg'>Rapidité : la page de l'agenda ne lit plus les événements une première fois pour la grille native masquée (à partir de Dolibarr 22), un mois est chargé en une seule demande et sert à toutes les vues, le mois voisin et la fenêtre de création sont préparés à l'avance, un mois déjà vu s'affiche tout de suite, et seule la langue de l'utilisateur est chargée. Si la grille interactive ne démarre pas, l'agenda natif complet revient tout seul.</change>
+		<change type='add'>Fenêtre du jour : survoler le numéro d'un jour, son compteur ou « +N » affiche tous ses événements, la frise des heures occupées et les créneaux libres. Un clic la garde ouverte ; un événement peut être glissé de cette fenêtre vers un autre jour.</change>
+		<change type='add'>Mini-frise dans chaque jour du mois : les heures prises se voient sans rien ouvrir.</change>
+		<change type='add'>Fiche au survol d'un événement avec trois actions directes : Terminé, Lendemain et Copier.</change>
+		<change type='add'>Vues semaine et jour : quand des événements se chevauchent, celui qui est survolé s'élargit pour être lisible.</change>
+		<change type='add'>Vue Équipe : une ligne par personne sur la semaine, avec les heures prévues et les congés ; un événement se glisse d'un jour à l'autre.</change>
+		<change type='add'>Vue Liste et recherche : les événements qui ne correspondent pas sont estompés dans la grille, la touche Entrée affiche les résultats en liste.</change>
+		<change type='add'>Annuler : un déplacement, un changement de durée, un changement d'état, une copie ou une création s'annule d'un clic dans le message affiché.</change>
+		<change type='add'>Deux personnes sur le même événement : si l'événement a été modifié depuis l'ouverture de la fenêtre, l'enregistrement est arrêté et propose de recharger ou d'enregistrer quand même.</change>
+		<change type='add'>Affichage des anniversaires des contacts et des événements ajoutés à l'agenda par d'autres modules.</change>
+		<change type='add'>Filtres rapides par personne et par type dans le panneau, avec le nombre d'événements ; les filtres actifs sont rappelés au-dessus de la grille et se retirent d'un clic.</change>
+		<change type='add'>Présentation adaptée au téléphone ; au clavier, un événement s'atteint avec Tab et s'ouvre avec Entrée.</change>
+	</Version>
+	<InfraS Downloaded="20261222"/>
 	<Dolibarr minVersion="18.0.0" maxVersion="24.x.x"/>
 	<PHP minVersion="7.1" maxVersion="8.4"/>
 </changelog>
