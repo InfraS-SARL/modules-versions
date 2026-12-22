@@ -2237,7 +2237,10 @@
 	<Version Number="21.18.2" MonthVersion="2026-12">
 		<change type='fix'>Modèles de projet PJ et PJ_Dossier, Dolibarr 24 (module Déplacements retiré du cœur) : le fichier compta/deplacement/class/deplacement.class.php n'est plus chargé quand il n'existe plus (avertissement PHP), et le modèle PJ ne génère plus la liste des déplacements si la classe Deplacement est absente : la génération du PDF s'arrêtait en erreur fatale (classe introuvable) quand le module Déplacements était resté actif en base après la mise à jour.</change>
 	</Version>
-	<InfraS Downloaded="20261221"/>
+	<Version Number="21.18.3" MonthVersion="2026-12">
+		<change type='fix'>Factures de situation avec INVOICE_USE_SITUATION = 2 (modèle InfraSPlus_F) : en affichage cumulé, le pied de facture ajoute la TVA, les bases et les taxes locales des situations précédentes, taux par taux, pour que HT + TVA = TTC ; en affichage de la situation courante (INFRASPLUS_PDF_USE_SITU_TOTAL_2), le coefficient d'avancement n'est plus appliqué et les bases de TVA sont celles de la situation (PR #422, Open-DSI).</change>
+	</Version>
+	<InfraS Downloaded="20261222"/>
 	<Dolibarr minVersion="21.0.0" maxVersion="24.x.x"/>
 	<PHP minVersion="7.4" maxVersion="8.4"/>
 </changelog>
