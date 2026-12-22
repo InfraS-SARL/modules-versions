@@ -74,6 +74,9 @@
 		<change type='chg'>Bouton flottant de contexte : quand un jeton API du wiki est disponible, les liens du guide de la marque de l'instance passent par une page du module (wiki.php), réservée aux utilisateurs qui voient le bouton, qui demande au wiki une adresse d'ouverture : ticket à usage unique pour une page réservée (marque non publique), adresse de la page sinon. L'ERP ne contient plus aucun lien public vers une page réservée. Sans jeton, ou si le wiki ne répond pas, le lien ouvre directement le wiki, comme auparavant.</change>
 		<change type='add'>Paramètres : jeton API du wiki pour les pages réservées (INFRASHELPDESK_WIKI_API_TOKEN), jamais affiché, exclu de la sauvegarde des paramètres et de la copie entre entités. Sans jeton propre au module, le jeton de la distribution (MAIN_BRANDS_API_TOKEN) est utilisé s'il existe.</change>
 	</Version>
+	<Version Number="18.5.1" MonthVersion="2026-12">
+		<change type='chg'>Dictionnaire llx_c_infrashelpdesk_ctxurl : retrait des liens d'aide des modules Scroll to, Sirene et ZenFusion Maps, qui ne font plus partie de la distribution Dolibarr LTS by InfraS (la fonction de Scroll to est native depuis Dolibarr 22 et complétée par DolInfraS ; la création des tiers depuis les registres officiels et la carte des tiers sont désormais assurées par Tiers 360). Les 23 lignes concernées sont aussi supprimées des dictionnaires existants à la mise à jour du module.</change>
+	</Version>
 	<InfraS Downloaded="20261209"/>
 	<Dolibarr minVersion="18.0.0" maxVersion="24.x.x"/>
 	<PHP minVersion="7.4" maxVersion="8.4"/>
