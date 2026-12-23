@@ -93,7 +93,24 @@
 	<Version Number="18.8.0" MonthVersion="2026-12">
 		<change type='add'>Paramètres : copie des paramètres du module depuis une autre entité vers l'entité courante (module Multi-Société), dans la section sauvegarde / restauration. Sont copiées les constantes du module, hors identifiants de connexion aux services externes (clés, secrets, jetons, comptes) et constantes de version ; un paramètre déjà présent dans l'entité courante est remplacé, les autres sont conservés. Réservé aux administrateurs et au droit de sauvegarde / restauration, liste limitée aux entités accessibles à l'utilisateur (mêmes règles que le sélecteur d'entités de Multi-Société).</change>
 	</Version>
-	<InfraS Downloaded="20261208"/>
+	<Version Number="18.8.1" MonthVersion="2026-12">
+		<change type='fix'>Sécurité : les relevés de virement et les PDF par tiers respectent désormais les droits sur les tiers. Un utilisateur interne sans la permission « voir tous les clients » n'accède qu'aux relevés dont tous les clients lui sont attribués, et qu'aux PDF adressés à ses clients (liste, fiche, documents, téléchargement, envoi d'emails, action de masse sur les factures).</change>
+		<change type='fix'>Sécurité : un utilisateur externe (portail) ne peut plus ouvrir ni télécharger les PDF adressés à un autre tiers, même avec la permission de lecture des fichiers du module ; seuls les PDF adressés à sa société lui sont servis.</change>
+		<change type='fix'>GED : les répertoires automatiques des bons de prélèvement et des relevés de virement, qui mélangent les fichiers de tous les tiers, ne sont plus proposés aux utilisateurs limités à certains clients.</change>
+		<change type='fix'>Envoi par tiers : un PDF qui n'est plus à jour (client qui a tout réglé ou retiré du relevé, autre découpage, bon supprimé dont la référence a été réattribuée) n'est plus proposé à l'envoi ; un message liste ces fichiers et invite à générer à nouveau les documents.</change>
+		<change type='fix'>Génération des bons et des relevés : les PDF laissés par une génération précédente et devenus inutiles sont retirés du répertoire et de la GED. Un fichier joint à la main ou généré par un autre modèle est conservé.</change>
+		<change type='fix'>Bons de virement des salaires : un PDF par salarié, au lieu d'un seul fichier écrasé à chaque salarié (seul le dernier était conservé).</change>
+		<change type='fix'>Deux clients dont les codes donnent le même nom de fichier (ex : CU/12 et CU_12) reçoivent chacun leur PDF : l'identifiant du tiers est ajouté au nom de leurs fichiers.</change>
+		<change type='fix'>Relevés de virement : un client dont les avoirs couvrent les factures ne reçoit plus de relevé à payer, sa fiche indique qu'il n'y a rien à régler.</change>
+		<change type='fix'>Relevés de virement : la date d'envoi est enregistrée après chaque email envoyé, et non à la fin ; elle n'est plus perdue si l'envoi s'interrompt.</change>
+		<change type='fix'>Bordereau : le total ne compte plus les lignes rejetées, dont le montant est indiqué à part.</change>
+		<change type='fix'>Désactivation du module : les paramètres sont conservés, avec un avertissement, quand leur sauvegarde n'a pas pu être écrite ; ils étaient perdus. La réactivation ne remplace plus des paramètres présents par une sauvegarde plus ancienne.</change>
+		<change type='fix'>Menu « Outils &gt; InfraS », commun à tous les modules InfraS : la mise à jour ou la désactivation du module ne le supprime plus pour les autres modules.</change>
+		<change type='fix'>Sécurité : la copie, la sauvegarde, la restauration et l'enregistrement des paramètres ne sont acceptés que depuis les formulaires de la page (méthode POST), et les textes des paramètres et du changelog sont échappés à l'affichage.</change>
+		<change type='add'>Relevés de virement : un avertissement s'affiche à la création quand des factures figurent déjà dans un autre relevé.</change>
+		<change type='add'>Onglet « Fichiers joints » : flèches précédent / suivant pour passer d'un objet à l'autre.</change>
+	</Version>
+	<InfraS Downloaded="20261223"/>
 	<Dolibarr minVersion="18.0.0" maxVersion="24.x.x"/>
 	<PHP minVersion="7.4" maxVersion="8.4"/>
 </changelog>
