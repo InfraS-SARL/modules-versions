@@ -2246,7 +2246,10 @@
 	<Version Number="21.18.5" MonthVersion="2026-12">
 		<change type='chg'>Page Paramètres Mentions (admin/mentions.php) : retrait du gestionnaire de clic des blocs repliables, copié de la page Génération : la page n'a aucun bloc repliable, ce code ne s'exécutait jamais et appelait $.cookie sans charger le plugin jQuery correspondant.</change>
 	</Version>
-	<InfraS Downloaded="20261222"/>
+	<Version Number="21.18.6" MonthVersion="2026-12">
+		<change type='fix'>Titres Infrastructure avec description (liste à puces d'un titre en mode liste ou condensé comprise) : pdf_InfraSPlus_writelinedesc() transmet l'option « description sur toute la largeur de la page » (desc_full_line) au hook pdf_writelinedesc d'Infrastructure 21.9.1 ; désactivée, la description reste dans la colonne Désignation. Corrige aussi, avec Infrastructure 21.9.1, la ligne suivante dessinée par-dessus cette liste et les variables __EXTRAFIELD_XXX__ non remplacées dans les titres (devis DE26-12_0438).</change>
+	</Version>
+	<InfraS Downloaded="20261223"/>
 	<Dolibarr minVersion="21.0.0" maxVersion="24.x.x"/>
 	<PHP minVersion="7.4" maxVersion="8.4"/>
 </changelog>
