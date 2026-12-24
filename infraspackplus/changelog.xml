@@ -2253,7 +2253,11 @@
 		<change type='fix'>Factures de situation (InfraSPlus_F et InfraSPlus_FL), acomptes en pied de facture : la ligne d'acompte, retirée du corps du document, s'affichait à 0,00 dans le tableau des totaux et les lignes « Total HT avant acomptes » et « Total TTC avant acomptes » manquaient. Elles sont désormais imprimées comme sur une facture ordinaire (option INFRASPLUS_PDF_DEPOSITS_AT_END).</change>
 		<change type='fix'>Factures de situation (InfraSPlus_F et InfraSPlus_FL), acomptes en pied de facture : la TVA par taux était calculée avant déduction de l'acompte sur une première situation, d'où HT + TVA différent du TTC. L'acompte est désormais pris en compte dans la TVA et dans les bases.</change>
 	</Version>
-	<InfraS Downloaded="20261223"/>
+	<Version Number="21.19.0" MonthVersion="2026-12">
+		<change type='fix'>Factures de situation (InfraSPlus_FL) : à partir de la deuxième situation, la TVA par taux et ses bases étaient calculées sur le cumul des situations, d'où HT + TVA différent du TTC. Seule la TVA de la situation en cours est désormais imprimée.</change>
+		<change type='add'>Factures (InfraSPlus_F et InfraSPlus_FL), acomptes en pied de facture : option « Affichage des lignes Total HT avant acomptes et Total TTC avant acomptes » (INFRASPLUS_PDF_SHOW_TOTALS_BEFORE_DEPOSITS, activée par défaut, proposée quand les acomptes en pied de facture sont activés). Désactivée : seul le montant de chaque acompte est imprimé, sur les factures ordinaires comme sur les factures de situation ; les montants et la TVA ne changent pas.</change>
+	</Version>
+	<InfraS Downloaded="20261224"/>
 	<Dolibarr minVersion="21.0.0" maxVersion="24.x.x"/>
 	<PHP minVersion="7.4" maxVersion="8.4"/>
 </changelog>
