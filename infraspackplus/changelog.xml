@@ -2257,6 +2257,9 @@
 		<change type='fix'>Factures de situation (InfraSPlus_FL) : à partir de la deuxième situation, la TVA par taux et ses bases étaient calculées sur le cumul des situations, d'où HT + TVA différent du TTC. Seule la TVA de la situation en cours est désormais imprimée.</change>
 		<change type='add'>Factures (InfraSPlus_F et InfraSPlus_FL), acomptes en pied de facture : option « Affichage des lignes Total HT avant acomptes et Total TTC avant acomptes » (INFRASPLUS_PDF_SHOW_TOTALS_BEFORE_DEPOSITS, activée par défaut, proposée quand les acomptes en pied de facture sont activés). Désactivée : seul le montant de chaque acompte est imprimé, sur les factures ordinaires comme sur les factures de situation ; les montants et la TVA ne changent pas.</change>
 	</Version>
+	<Version Number="21.19.1" MonthVersion="2026-12">
+		<change type='fix'>Titres Infrastructure en mode liste ou condensé, et option « Cacher le détail des ensembles » : les lignes non détaillées dans le PDF comptent désormais dans les calculs du pied de document (TVA par taux et ses bases, taxes locales, remises, nombre de produits, totaux par colonne des modèles funéraires). La TVA imprimée était inférieure à celle du document, d'où HT + TVA différent du TTC. La présentation des lignes est inchangée. Concerne les modèles de devis, commande, facture, commande fournisseur et facture fournisseur (nouvelle fonction pdf_InfraSPlus_getFoldedLines()). Nécessite Infrastructure 21.9.2.</change>
+	</Version>
 	<InfraS Downloaded="20261224"/>
 	<Dolibarr minVersion="21.0.0" maxVersion="24.x.x"/>
 	<PHP minVersion="7.4" maxVersion="8.4"/>
