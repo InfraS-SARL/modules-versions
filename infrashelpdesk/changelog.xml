@@ -77,7 +77,11 @@
 	<Version Number="18.5.1" MonthVersion="2026-12">
 		<change type='chg'>Dictionnaire llx_c_infrashelpdesk_ctxurl : retrait des liens d'aide des modules Scroll to, Sirene et ZenFusion Maps, qui ne font plus partie de la distribution Dolibarr LTS by InfraS (la fonction de Scroll to est native depuis Dolibarr 22 et complétée par DolInfraS ; la création des tiers depuis les registres officiels et la carte des tiers sont désormais assurées par Tiers 360). Les 23 lignes concernées sont aussi supprimées des dictionnaires existants à la mise à jour du module.</change>
 	</Version>
-	<InfraS Downloaded="20261209"/>
+	<Version Number="18.5.2" MonthVersion="2026-12">
+		<change type='chg'>Dictionnaire llx_c_infrashelpdesk_ctxurl : le module MBI Calls (téléphonie OVH) est maintenant couvert. Ses pages, l'accueil, les fiches tiers, contact et utilisateur, les tâches planifiées et les permissions ouvrent la page de son livre wiki qui correspond à l'écran en cours.</change>
+		<change type='chg'>Dictionnaire llx_c_infrashelpdesk_ctxurl : le module OnePageBasket (boutique en ligne) est maintenant couvert. Ses pages, chaque onglet de sa configuration, l'agenda, les dictionnaires, les tâches planifiées, les permissions et les fiches tiers, produit, contrat, commande, facture, événement et ticket ouvrent la page de son livre wiki qui correspond à l'écran en cours.</change>
+	</Version>
+	<InfraS Downloaded="20261229"/>
 	<Dolibarr minVersion="18.0.0" maxVersion="24.x.x"/>
 	<PHP minVersion="7.4" maxVersion="8.4"/>
 </changelog>
