@@ -105,7 +105,10 @@
 	<Version Number="15.4.0" MonthVersion="2026-12">
 		<change type='add'>Paramètres : copie des paramètres du module depuis une autre entité vers l'entité courante (module Multi-Société), dans la section sauvegarde / restauration. Sont copiées les constantes du module, hors identifiants de connexion aux services externes (clés, secrets, jetons, comptes) et constantes de version ; un paramètre déjà présent dans l'entité courante est remplacé, les autres sont conservés. Réservé aux administrateurs et au droit de sauvegarde / restauration, liste limitée aux entités accessibles à l'utilisateur (mêmes règles que le sélecteur d'entités de Multi-Société).</change>
 	</Version>
-	<InfraS Downloaded="20261208"/>
+	<Version Number="15.4.1" MonthVersion="2026-12">
+		<change type='fix'>Sécurité, pages de paramètres : les interrupteurs n'écrivent plus que les constantes du module. Le nom de constante reçu avec la demande n'était pas contrôlé contre cette liste : une personne autorisée à régler ce seul module pouvait modifier d'autres constantes de l'instance, par exemple désactiver un autre module. Un nom refusé est ignoré et signalé dans le journal de Dolibarr.</change>
+	</Version>
+	<InfraS Downloaded="20261231"/>
 	<Dolibarr minVersion="15.0.0" maxVersion="24.0.4"/>
 	<PHP minVersion="7.4" maxVersion="8.4"/>
 </changelog>
