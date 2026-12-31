@@ -112,7 +112,9 @@
 	<Version Number="18.5.0" MonthVersion="2026-12">
 		<change type='add'>Paramètres : copie des paramètres du module depuis une autre entité vers l'entité courante (module Multi-Société), dans la section sauvegarde / restauration. Sont copiées toutes les constantes du module, identifiants de connexion à Bridge compris (Client ID, Client Secret, secret du webhook), hors constantes de version et adresse du webhook (calculée par le module pour chaque entité) ; les liens de paiement et leurs transactions, données métier, ne sont pas copiés ; un paramètre déjà présent dans l'entité courante est remplacé, les autres sont conservés. Réservé aux administrateurs et au droit de sauvegarde / restauration, liste limitée aux entités accessibles à l'utilisateur (mêmes règles que le sélecteur d'entités de Multi-Société).</change>
 	</Version>
-	<InfraS Downloaded="20261208"/>
+	<Version Number="18.5.1" MonthVersion="2026-12">
+		<change type='fix'>Sécurité, pages de paramètres : les interrupteurs n'écrivent plus que les constantes du module. Le nom de constante reçu avec la demande n'était pas contrôlé contre cette liste : une personne autorisée à régler ce seul module pouvait modifier d'autres constantes de l'instance, par exemple désactiver un autre module. Un nom refusé est ignoré et signalé dans le journal de Dolibarr. Même contrôle sur l'enregistrement du masque de numérotation, limité aux constantes de masque du module.</change>
+	<InfraS Downloaded="20261231"/>
 	<Dolibarr minVersion="18.0.0" maxVersion="24.x.x"/>
 	<PHP minVersion="7.4" maxVersion="8.4"/>
 </changelog>
