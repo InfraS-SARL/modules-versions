@@ -2329,7 +2329,7 @@
 		<change type='fix'>Désactivation du module : les mentions, les notes et les adresses de toutes les sociétés étaient supprimées. Elles sont maintenant conservées, et les adresses gardent leur identifiant après une réactivation.</change>
 		<change type='fix'>« Sauvegarder » et « Restaurer » : le droit « Sauvegarder / Restaurer » est maintenant vérifié par le serveur, il ne servait qu'à cacher les boutons.</change>
 	</Version>
-	<Version Number="21.23.1" MonthVersion="2027-01">
+	<Version Number="21.23.1" MonthVersion="2027-01" Reactivation="1">
 		<change type='chg'>Configuration du module (icône de la liste des modules) : elle s'ouvre sur l'onglet « Apparence » au lieu de l'onglet « Paramètres InfraS ».</change>
 		<change type='add'>Entrée « Apparence » dans le menu de gauche et droit « Modifier les paramètres Apparence » : il donne accès à l'onglet et à toutes ses options. Les droits « Paramètres Dolibarr », « Paramètres InfraS » et « Images » ne l'ouvrent plus : attribuer le nouveau droit aux utilisateurs non administrateurs concernés, après désactivation puis réactivation du module.</change>
 		<change type='fix'>Documentation (README) : réglages de l'onglet « Apparence » complétés (fonds, bordures, styles prêts à l'emploi, livraison, texte libre, informations du document) ; options qui y ont été déplacées retirées des listes des onglets « Paramètres InfraS » (pied de page) et « Attributs supplémentaires ».</change>
